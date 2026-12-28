@@ -29,6 +29,8 @@ Shortcuts: `N` adds spending, `H` hides amounts, `1` to `5` switch pages.
 - Hide all amounts with one tap when someone can see your screen
 - Add, rename and reorder categories and items, or edit every amount on one list
 - Get paid by the hour, by salary, or just type in your take-home pay
+- Make one-tap buttons for things you buy often
+- Let bills log themselves on their due day (it writes them down, it doesn't pay them)
 - Add due dates, notes, savings goals and a warning before you reach a limit
 - Pick colors, light or dark, text size, money sign and the first day of the week
 
