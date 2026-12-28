@@ -3,6 +3,9 @@
 <title>Pocket budget</title>
 <meta name="claude:search" content="A personal budget app for a desktop browser window or a phone. It shows what is left to spend this week or month, logs spending in two taps, ticks off bills, breaks a pay-to-pocket plan down by week, month and year, and works out when credit cards will be paid off. Pale pink page with a teal header, a side menu on wide screens and a tab bar on phones. Also: money tracker, expense log, spending planner, debt payoff calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0d7680">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Budget"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#2a201c);--ink:light-dark(#1a1817,#f8e9e3);--soft:light-dark(#6b5650,#c0a79e);--line:light-dark(#efc9bf,#45352f);--teal:#0d7680;--tealink:light-dark(#0a6069,#6fced6);--red:light-dark(#990f3d,#ff8fae);--track:light-dark(#f6d0c6,#43332d)}
@@ -122,6 +125,16 @@ addEventListener('storage',e=>{if(e.key!==KEY)return;for(const k in D)delete D[k
 const sub=f=>{subs.add(f);setTimeout(f);return()=>subs.delete(f)};
 const doc=path=>({path,id:path.split('/').pop(),async set(v){D[path]=JSON.parse(JSON.stringify(v));store()},async delete(){delete D[path];store()},collection:c=>coll(path+'/'+c),onSnapshot:n=>sub(()=>n({exists:path in D,data:()=>D[path],metadata:meta}))});
 const coll=path=>({path,doc:id=>doc(path+'/'+(id??Date.now().toString(36)+Math.random().toString(36).slice(2,8))),onSnapshot:n=>sub(()=>n({docs:Object.keys(D).filter(k=>k.startsWith(path+'/')).map(k=>({id:k.split('/').pop(),data:()=>D[k]})),metadata:meta}))});
+// Backup and restore, shown at the end of the Plan page
+const main=document.getElementById('main'),MINE='data/users/me/';
+const panel=()=>{if(main.dataset.view!=='plan'||document.getElementById('backup'))return;const s=document.createElement('section');s.id='backup';
+s.innerHTML='<h2>Backup</h2><p class="soft">Your numbers are saved only in this browser. Save a backup now and then, or use one to move to another device.</p><button class="btn line" type="button" id="b-save">Save a backup</button><button class="btn line" type="button" id="b-load">Load a backup</button><input id="b-file" type="file" accept=".json,application/json" hidden><p class="soft" id="b-msg" role="status"></p>';main.append(s);
+const say=t=>document.getElementById('b-msg').textContent=t,file=document.getElementById('b-file');let next=null;
+document.getElementById('b-save').onclick=()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,data:D})],{type:'application/json'}));a.download='pocket-budget-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);say('Backup saved to your downloads.')};
+const load=document.getElementById('b-load');load.onclick=()=>{if(!next)return file.click();for(const k in D)delete D[k];Object.assign(D,next);next=null;store()};
+file.onchange=async()=>{try{const b=JSON.parse(await file.files[0].text());if(b.app!==KEY||!b.data?.[MINE+'settings']||!Object.entries(b.data).every(([k,v])=>k.startsWith(MINE)&&v&&typeof v==='object'&&!Array.isArray(v)))throw 0;next=b.data;load.textContent='Replace everything here with this backup';say('This replaces the budget in this browser. Press the button again to go ahead.')}catch{next=null;load.textContent='Load a backup';say('That file is not a Pocket budget backup.')}file.value=''}};
+new MutationObserver(panel).observe(main,{childList:true});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.claude={use:async n=>n==='db'?{doc,collection:coll}:n==='user'?{id:async()=>'me'}:null};
 }
 </script>
