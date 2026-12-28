@@ -17,7 +17,7 @@ Shortcuts: `N` adds spending, `1` to `4` switch pages.
 
 ## Good to know
 
-- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them.
+- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them, so use **Save a backup** at the end of the Plan page now and then. **Load a backup** moves your budget to another device.
 - Tax is an estimate for a single person in Vermont, with 2027 federal rules and the 2026 Vermont paycheck table. To change it, edit `TAX` in `index.html`.
 - Fonts load from Google Fonts. Without internet, the app uses your system font.
 
