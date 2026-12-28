@@ -14,7 +14,7 @@ Click **Start my budget** and type in your own numbers.
 
 ## What it does
 
-- **Left:** what you can still spend this week or month, and bills to tick off. **Payday** shows what is safe to spend until your next paycheck, after the bills due before it
+- **Home:** each spending limit is an envelope that empties as you spend. It shows what you can still spend this week or month, and bills to tick off. **Payday** shows what is safe to spend until your next paycheck, after the bills due before it
 - **Spending:** everything you logged, with search and your biggest costs
 - **Plan:** pay, taxes and costs by week, month and year
 - **Card:** when your credit cards will be paid off, with and without family help
@@ -24,7 +24,7 @@ Shortcuts: `N` adds spending, `H` hides amounts, `1` to `5` switch pages.
 
 ## Make it yours
 
-- Hide or show pages and sections, and reorder the Left page
+- Hide or show pages and sections, and reorder the Home page
 - Hide any item but keep counting it, or pause it so it doesn't count
 - Hide all amounts with one tap when someone can see your screen
 - Add, rename and reorder categories and items, or edit every amount on one list
