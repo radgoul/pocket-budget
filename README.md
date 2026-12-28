@@ -14,7 +14,7 @@ Click **Start my budget** and type in your own numbers.
 
 ## What it does
 
-- **Left:** what you can still spend this week or month, and bills to tick off
+- **Left:** what you can still spend this week or month, and bills to tick off. **Payday** shows what is safe to spend until your next paycheck, after the bills due before it
 - **Spending:** everything you logged, with search and your biggest costs
 - **Plan:** pay, taxes and costs by week, month and year
 - **Card:** when your credit cards will be paid off, with and without family help
