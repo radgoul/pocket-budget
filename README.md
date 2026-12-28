@@ -30,6 +30,9 @@ Shortcuts: `N` adds spending, `H` hides amounts, `1` to `5` switch pages.
 - Add, rename and reorder categories and items, or edit every amount on one list
 - Get paid by the hour, by salary, or just type in your take-home pay
 - Ask "Can I afford it?": type a price and see what it does to your week and to the bills due before payday
+- See how each month went: where you went over, what you saved, and how it compares with the month before
+- Carry leftover money into the next month, if you turn it on
+- See what your subscriptions cost a year
 - Make one-tap buttons for things you buy often
 - Let bills log themselves on their due day (it writes them down, it doesn't pay them)
 - Add due dates, notes, savings goals and a warning before you reach a limit
@@ -37,7 +40,7 @@ Shortcuts: `N` adds spending, `H` hides amounts, `1` to `5` switch pages.
 
 ## Good to know
 
-- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them, so use **Save a backup** at the end of the Options page now and then. **Load a backup** moves your budget to another device.
+- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them, so use **Save a backup** under **Options**, **Backup**, now and then. **Load a backup** moves your budget to another device.
 - Tax is an estimate for a single person in Vermont, with 2027 federal rules and the 2026 Vermont paycheck table. For another state, choose a percent or no state tax under **Options**, then **Pay, taxes and help**. The brackets are in `TAX` in `index.html`.
 - Fonts load from Google Fonts. Without internet, the app uses your system font.
 
