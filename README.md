@@ -2,9 +2,15 @@
 
 A budget app in one HTML file. It shows what you have left to spend this week or month, and it works in a desktop browser or on a phone.
 
-## Run it
+## Use it
 
-Download `index.html` and open it in Chrome. There is nothing to install. The first time, click **Start my budget** and type in your own numbers.
+**Open the app: https://radgoul.github.io/pocket-budget/**
+
+Click **Start my budget** and type in your own numbers.
+
+- **On an iPhone:** open the link in Safari, tap Share, then **Add to Home Screen**.
+- **In Chrome:** open the link and choose **Install page as app** from the menu, under **Cast, save, and share**.
+- **Without the site:** download `index.html` and open it in Chrome.
 
 ## What it does
 
