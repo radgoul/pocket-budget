@@ -18,13 +18,24 @@ Click **Start my budget** and type in your own numbers.
 - **Spending:** everything you logged, with search and your biggest costs
 - **Plan:** pay, taxes and costs by week, month and year
 - **Card:** when your credit cards will be paid off, with and without family help
+- **Options:** change nearly everything (see below)
 
-Shortcuts: `N` adds spending, `1` to `4` switch pages.
+Shortcuts: `N` adds spending, `H` hides amounts, `1` to `5` switch pages.
+
+## Make it yours
+
+- Hide or show pages and sections, and reorder the Left page
+- Hide any item but keep counting it, or pause it so it doesn't count
+- Hide all amounts with one tap when someone can see your screen
+- Add, rename and reorder categories and items, or edit every amount on one list
+- Get paid by the hour, by salary, or just type in your take-home pay
+- Add due dates, notes, savings goals and a warning before you reach a limit
+- Pick colors, light or dark, text size, money sign and the first day of the week
 
 ## Good to know
 
-- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them, so use **Save a backup** at the end of the Plan page now and then. **Load a backup** moves your budget to another device.
-- Tax is an estimate for a single person in Vermont, with 2027 federal rules and the 2026 Vermont paycheck table. To change it, edit `TAX` in `index.html`.
+- Your numbers stay in your own browser. They are not in this repo and are not sent anywhere. Clearing the browser's site data deletes them, so use **Save a backup** at the end of the Options page now and then. **Load a backup** moves your budget to another device.
+- Tax is an estimate for a single person in Vermont, with 2027 federal rules and the 2026 Vermont paycheck table. For another state, choose a percent or no state tax under **Options**, then **Pay, taxes and help**. The brackets are in `TAX` in `index.html`.
 - Fonts load from Google Fonts. Without internet, the app uses your system font.
 
 ```
